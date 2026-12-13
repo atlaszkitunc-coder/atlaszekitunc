@@ -114,6 +114,8 @@ footer .prev{background:none;border:1px solid var(--line);color:var(--steel);pad
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.fall{display:none}.slide{transition:none}}
 @media(max-width:700px){.world{grid-template-columns:1fr}nav{order:3;width:100%;justify-content:center}.search{width:110px}.slider{min-height:520px}.slide{justify-content:center;text-align:center}}
+.card .add.lk{border-color:#7a6130;color:var(--gold)}
+#premBtn.on{background:linear-gradient(180deg,#f2d69a,#c9a050);color:#150f04}
 </style>
 </head>
 <body>
@@ -124,6 +126,7 @@ footer .prev{background:none;border:1px solid var(--line);color:var(--steel);pad
   <a class="brand" href="#top">♛ ATLAS ZEKİ TUNÇ</a>
   <div class="tools">
    <input class="search" id="q" type="search" placeholder="Ara…" aria-label="Ürün ara">
+   <button class="pill" id="premBtn" onclick="premToggle()">♛ Premium ol</button>
    <button class="pill" id="loginBtn" onclick="profOpen(true)">Giriş</button>
    <button class="pill" onclick="cartOpen(true)">🛍 <span id="cc">0</span></button>
   </div>
@@ -182,8 +185,8 @@ footer .prev{background:none;border:1px solid var(--line);color:var(--steel);pad
  <div class="club">
   <div class="eyebrow">ATLAS PREMIUM</div>
   <h2 style="margin:10px 0;font-size:30px;color:var(--pale)">♛ Premium Koleksiyon</h2>
-  <p>Altın baskılı, sınırlı sayıda özel seri. Koleksiyonun en özenli parçaları burada.</p>
-  <a class="btn" href="#shop" onclick="setCat('prem')">PREMİUM ÜRÜNLERİ GÖR</a>
+  <p>Altın baskılı, sınırlı sayıda özel seri. Gold ürünleri yalnızca Premium üyeler alabilir.</p>
+  <a class="btn" id="premBtn2" href="#club" onclick="event.preventDefault();premToggle()">♛ PREMIUM OL</a> <a class="btn ghost" href="#shop" onclick="setCat('prem')">PREMİUM ÜRÜNLERİ GÖR</a>
  </div>
 </section>
 
@@ -285,7 +288,7 @@ function renderChips(){$('chips').innerHTML=CATS.map(c=>`<button class="chip ${c
 function render(){
  let l=items.filter(x=>(cat==='all'||(cat==='prem'?x.pr:x.cat===cat))&&x.n.toLowerCase().includes(qs));
  if(sortBy==='asc')l=[...l].sort((a,b)=>a.p-b.p);if(sortBy==='desc')l=[...l].sort((a,b)=>b.p-a.p);
- $('grid').innerHTML=l.length?l.map(x=>`<article class="card ${x.pr?'prem':''}" onclick="openQV(${x.id})"><div class="badges">${x.pr?'<span class="badge">PREMIUM</span>':''}${x.op?'<span class="badge sale">İNDİRİMDE</span>':''}</div><div class="art">${art(x.k,x.c,x.id)}</div><div class="info"><div class="eyebrow">${{tisort:'T-SHIRT',hoodie:'HOODIE',sapka:'ŞAPKA'}[x.cat]}</div><h3>${x.n}</h3><div class="row"><span class="price">${x.op?'<s>'+tl(x.op)+'</s>':''}${tl(x.p)}</span><button class="add" onclick="event.stopPropagation();openQV(${x.id})">Ekle +</button></div></div></article>`).join(''):'<p class="empty">Aradığın ürün bulunamadı.</p>';
+ $('grid').innerHTML=l.length?l.map(x=>`<article class="card ${x.pr?'prem':''}" onclick="openQV(${x.id})"><div class="badges">${x.pr?'<span class="badge">PREMIUM</span>':''}${x.op?'<span class="badge sale">İNDİRİMDE</span>':''}</div><div class="art">${art(x.k,x.c,x.id)}</div><div class="info"><div class="eyebrow">${{tisort:'T-SHIRT',hoodie:'HOODIE',sapka:'ŞAPKA'}[x.cat]}</div><h3>${x.n}</h3><div class="row"><span class="price">${x.op?'<s>'+tl(x.op)+'</s>':''}${tl(x.p)}</span><button class="add ${x.pr&&!isPrem?'lk':''}" onclick="event.stopPropagation();openQV(${x.id})">${x.pr&&!isPrem?'🔒 Premium':'Ekle +'}</button></div></div></article>`).join(''):'<p class="empty">Aradığın ürün bulunamadı.</p>';
 }
 $('q').addEventListener('input',e=>{qs=e.target.value.trim().toLowerCase();if(qs)document.getElementById('shop').scrollIntoView({behavior:'smooth'});render();});
 $('sort').addEventListener('change',e=>{sortBy=e.target.value;render();});
@@ -293,14 +296,14 @@ $('sort').addEventListener('change',e=>{sortBy=e.target.value;render();});
 let selSize='';
 function openQV(id){
  const x=items.find(i=>i.id===id);const sizes=x.k==='cap'?['Tek beden']:['S','M','L','XL'];selSize=sizes[x.k==='cap'?0:1];
- $('qvBox').innerHTML=`<button class="x" onclick="closeQV()" aria-label="Kapat">×</button><div class="eyebrow">${x.pr?'♛ PREMIUM':'ATLAS COLLECTION'}</div><h2>${x.n}</h2><div class="art">${art(x.k,x.c,'q'+x.id)}</div><p class="note" style="font-size:14px;margin-top:12px">${x.d}</p><div class="price" style="margin:6px 0">${x.op?'<s>'+tl(x.op)+'</s>':''}${tl(x.p)}</div><div class="sizes" id="sizes">${sizes.map(s=>`<button class="chip ${s===selSize?'on':''}" onclick="pickSize('${s}',this)">${s}</button>`).join('')}</div><button class="btn" style="width:100%;margin:0" onclick="addCart(${x.id})">Sepete ekle +</button>`;
+ $('qvBox').innerHTML=`<button class="x" onclick="closeQV()" aria-label="Kapat">×</button><div class="eyebrow">${x.pr?'♛ PREMIUM':'ATLAS COLLECTION'}</div><h2>${x.n}</h2><div class="art">${art(x.k,x.c,'q'+x.id)}</div><p class="note" style="font-size:14px;margin-top:12px">${x.d}</p><div class="price" style="margin:6px 0">${x.op?'<s>'+tl(x.op)+'</s>':''}${tl(x.p)}</div><div class="sizes" id="sizes">${sizes.map(s=>`<button class="chip ${s===selSize?'on':''}" onclick="pickSize('${s}',this)">${s}</button>`).join('')}</div>${x.pr&&!isPrem?'<p class="note" style="font-size:14px">🔒 Bu ürün Premium üyelere özeldir.</p><button class="btn" style="width:100%;margin:0" onclick="premToggle();openQV('+x.id+')">♛ Premium ol</button>':'<button class="btn" style="width:100%;margin:0" onclick="addCart('+x.id+')">Sepete ekle +</button>'}`;
  $('qv').classList.add('open');
 }
 function pickSize(s,el){selSize=s;document.querySelectorAll('#sizes .chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');}
 function closeQV(){$('qv').classList.remove('open');}
 $('qv').addEventListener('click',e=>{if(e.target===$('qv'))closeQV();});
 /* sepet */
-function addCart(id){const f=cart.find(c=>c.id===id&&c.s===selSize);f?f.q++:cart.push({id,s:selSize,q:1});upd();closeQV();toast('Sepete eklendi 👑');}
+function addCart(id){const it=items.find(i=>i.id===id);if(it.pr&&!isPrem){toast('🔒 Gold ürünler Premium üyelere özel.');return;}const f=cart.find(c=>c.id===id&&c.s===selSize);f?f.q++:cart.push({id,s:selSize,q:1});upd();closeQV();toast('Sepete eklendi 👑');}
 function chg(i,d){cart[i].q+=d;if(cart[i].q<=0)cart.splice(i,1);upd();}
 function upd(){let t=0,n=0;
  $('items').innerHTML=cart.length?cart.map((c,i)=>{const x=items.find(z=>z.id===c.id);t+=x.p*c.q;n+=c.q;return `<div class="ci"><span>${x.n}<br><small>${c.s} • ${tl(x.p)}</small></span><span class="qty"><button onclick="chg(${i},-1)">−</button> ${c.q} <button onclick="chg(${i},1)">+</button></span></div>`}).join(''):'<p class="note">Sepetin boş.</p>';
@@ -313,6 +316,10 @@ function checkout(){
  if(PAYMENT_URL.startsWith('https://')){window.open(PAYMENT_URL,'_blank','noopener,noreferrer');return;}
  toast('Ödeme sistemi yakında açılacak. Şimdilik sipariş alınmıyor.');
 }
+/* premium üyelik (bu cihazda) */
+let isPrem=false;try{isPrem=localStorage.getItem('atlas_prem')==='1';}catch(e){}
+function premShow(){[$('premBtn'),$('premBtn2')].forEach(b=>{if(!b)return;b.textContent=isPrem?'♛ Premium üyesin':(b.id==='premBtn'?'♛ Premium ol':'♛ PREMIUM OL');b.classList.toggle('on',isPrem);});}
+function premToggle(){if(isPrem){toast('Zaten Premium üyesin ♛');return;}isPrem=true;try{localStorage.setItem('atlas_prem','1');}catch(e){}premShow();render();toast('♛ Premium açıldı! Artık Gold ürünleri alabilirsin.');}
 /* profil (yalnızca bu cihazda) */
 let prof='';
 function profShow(){$('loginBtn').textContent=prof||'Giriş';}
@@ -351,7 +358,7 @@ $('prevBtn').onclick=()=>{const all=[...fixed,{t:bayram[0][4],e:['🌙','✨']},
 (function(){const b=$('modBtn');if(MOD_FORM_URL.startsWith('https://')){b.href=MOD_FORM_URL;}else{b.textContent='BAŞVURULAR YAKINDA';b.removeAttribute('target');b.onclick=e=>{e.preventDefault();toast('Başvuru formu yakında açılacak.');};}})();
 /* başlat */
 $('yr').textContent=new Date().getFullYear();
-renderSlides();renderCols();renderChips();render();upd();profShow();annTick();show(today(new Date()));
+renderSlides();renderCols();renderChips();render();upd();profShow();premShow();annTick();show(today(new Date()));
 setInterval(annTick,4000);
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)st=setInterval(()=>goSlide((si+1)%SLIDES.length),5500);
 </script>
