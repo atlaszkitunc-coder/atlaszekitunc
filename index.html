@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>atlaszekitunc.com | ATLAS ZEKİ TUNÇ Resmî Mağaza</title>
+<style>
+:root{
+ color-scheme:dark;
+ padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+ --gold:#d9b26a;--pale:#f6e3b8;--steel:#aeb3bd;--line:#34363c;--ink:#f4f2ec;--muted:#9a9ea7;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;min-height:100vh;
+ background:repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px),
+ linear-gradient(135deg,#060607 0%,#1a1b1f 22%,#08080a 45%,#222328 70%,#050506 100%);background-attachment:fixed}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+button{cursor:pointer}
+#ann{background:#000;border-bottom:1px solid #2a2b30;text-align:center;font-size:12px;letter-spacing:.14em;color:var(--pale);padding:9px 10px;min-height:34px}
+#celebrate{display:none;text-align:center;padding:11px 16px;font-weight:700;background:linear-gradient(90deg,#3a2c10,#d9b26a,#3a2c10);color:#140e03}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:linear-gradient(180deg,#111114f5,#0a0a0cf5);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 5%;flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:.18em;font-size:16px;background:linear-gradient(90deg,#fff,#aeb3bd 40%,#f6e3b8 70%,#d9b26a);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{display:flex;gap:6px 18px;font-size:12px;letter-spacing:.1em;color:#cfd2d8;flex-wrap:wrap}
+nav a{padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a.on{color:var(--gold);border-color:var(--gold)}
+.tools{display:flex;gap:8px;align-items:center}
+.pill{border:1px solid var(--gold);background:linear-gradient(180deg,#2a2b30,#111);color:var(--pale);padding:9px 14px;border-radius:999px;font-weight:700;font-size:13px}
+.search{background:#15161a;border:1px solid var(--line);color:#fff;border-radius:999px;padding:9px 14px;width:150px;font-size:13px}
+.eyebrow{font-size:11px;letter-spacing:.35em;color:var(--gold);font-weight:700}
+.btn{display:inline-block;border:1px solid var(--gold);padding:13px 24px;border-radius:4px;font-weight:800;letter-spacing:.06em;margin:5px 5px 5px 0;background:linear-gradient(180deg,#f2d69a,#c9a050);color:#150f04}
+.btn.ghost{background:transparent;color:var(--pale)}
+.btn:hover{filter:brightness(1.1)}
+/* slider */
+.slider{position:relative;min-height:430px;overflow:hidden;border-bottom:1px solid var(--line)}
+.slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-around;gap:20px;flex-wrap:wrap;padding:40px 7%;opacity:0;pointer-events:none;transition:opacity .6s;
+ background:radial-gradient(ellipse at 70% 50%,#4a4c5466,transparent 60%)}
+.slide.on{opacity:1;pointer-events:auto}
+.slide .txt{max-width:480px}
+.slide h1{font-size:clamp(34px,8vw,64px);line-height:1;margin:12px 0;font-weight:900;background:linear-gradient(180deg,#fff,#c9ccd3 40%,#6c7079 55%,#e8e9ec 75%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.slide p{color:#b9bcc4;line-height:1.7;margin:0 0 14px}
+.slide .pic{width:min(300px,60vw)}
+.slide .pic svg{width:100%;filter:drop-shadow(0 22px 20px rgba(0,0,0,.8))}
+.dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:8px}
+.dots button{width:10px;height:10px;border-radius:50%;border:1px solid var(--gold);background:transparent;padding:0}
+.dots button.on{background:var(--gold)}
+section{padding:54px 5%}
+.sh{text-align:center;margin-bottom:24px}
+.sh h2{margin:10px 0;font-size:clamp(24px,5vw,36px);letter-spacing:.06em}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.col{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#25262b,#0d0d10);text-align:center;transition:.25s}
+.col:hover{border-color:var(--gold);transform:translateY(-4px)}
+.col .art{height:190px}
+.col b{display:block;padding:14px;letter-spacing:.2em;font-size:13px}
+.art{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#4a4c54,#17181c 55%,#0a0a0c)}
+.art svg{width:74%;max-height:90%;filter:drop-shadow(0 16px 14px rgba(0,0,0,.75))}
+.bar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;margin-bottom:22px}
+.chip{background:#15161a;color:#cfd2d8;border:1px solid var(--line);padding:9px 16px;border-radius:999px;font-weight:700;font-size:13px}
+.chip.on{border-color:var(--gold);color:var(--pale);background:linear-gradient(180deg,#2b2c31,#141417)}
+select{background:#15161a;color:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 12px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.card{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(160deg,#25262b,#0d0d10 60%,#1b1c20);transition:.25s;cursor:pointer}
+.card:hover{transform:translateY(-5px);border-color:var(--steel)}
+.card.prem{border-color:#7a6130;box-shadow:0 0 30px #d9b26a14}
+.card .art{height:230px}
+.badges{position:absolute;top:10px;left:10px;z-index:2;display:flex;gap:6px;flex-direction:column;align-items:flex-start}
+.badge{font-size:10px;letter-spacing:.16em;font-weight:900;padding:5px 8px;border-radius:3px;background:linear-gradient(180deg,#f2d69a,#b98b3e);color:#150f04}
+.badge.sale{background:#c0392b;color:#fff}
+.info{padding:14px 16px 16px}
+.info h3{margin:4px 0 6px;font-size:16px}
+.price{font-size:19px;font-weight:900;color:var(--pale)}
+.price s{color:var(--muted);font-size:13px;font-weight:400;margin-right:6px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.add{border:1px solid var(--gold);background:transparent;color:var(--pale);padding:8px 13px;border-radius:4px;font-weight:800}
+.add:hover{background:var(--gold);color:#150f04}
+.empty{text-align:center;color:var(--muted);padding:30px}
+.world{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;max-width:1000px;margin:auto}
+.world ul{list-style:none;padding:0;margin:16px 0;color:#cfd2d8;line-height:2}
+.world ul li:before{content:"✦ ";color:var(--gold)}
+.world .art{height:300px;border-radius:12px;border:1px solid var(--line)}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;max-width:1000px;margin:auto}
+.trust div{padding:18px;border:1px solid var(--line);border-radius:10px;background:#101013;text-align:center;font-size:14px;color:#cfd2d8}
+.trust b{display:block;color:var(--pale);margin-bottom:4px}
+.club{max-width:820px;margin:auto;text-align:center;padding:34px 22px;border-radius:12px;border:1px solid #7a6130;background:linear-gradient(135deg,#1d1a12,#0b0b0d 55%,#241d0f)}
+.club p{color:#b9bcc4;line-height:1.7}
+footer{padding:40px 5% 30px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;background:#050506}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;max-width:1000px;margin:0 auto 24px}
+footer h4{color:var(--pale);margin:0 0 10px;letter-spacing:.1em;font-size:13px}
+footer li{list-style:none;margin:6px 0}
+footer ul{padding:0;margin:0}
+footer .copy{text-align:center;border-top:1px solid var(--line);padding-top:18px}
+footer .prev{background:none;border:1px solid var(--line);color:var(--steel);padding:8px 14px;border-radius:999px;margin-top:10px}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(400px,100%);z-index:60;background:#0e0e11;border-left:1px solid var(--gold);padding:calc(22px + env(safe-area-inset-top,0px)) 22px 22px;transform:translateX(105%);transition:.3s;overflow:auto}
+.drawer.open{transform:none}
+.drawer h2{color:var(--pale);margin:0 0 14px}
+.x{float:right;background:none;border:0;color:#fff;font-size:28px}
+.ci{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.ci button{background:none;border:0;color:#ff8f8f}
+.qty button{width:26px;height:26px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--pale)}
+.tot{font-size:22px;color:var(--pale);font-weight:900;margin:18px 0}
+.note{font-size:12px;color:var(--muted);line-height:1.5}
+.modal{position:fixed;inset:0;z-index:70;display:none;place-items:center;background:#000b;padding:16px}
+.modal.open{display:grid}
+.mbox{width:min(520px,100%);max-height:92vh;overflow:auto;background:#0e0e11;border:1px solid var(--gold);border-radius:12px;padding:20px}
+.mbox h2{color:var(--pale);margin:6px 0}
+.mbox .art{height:230px;border-radius:10px;margin-top:6px}
+.mbox input{width:100%;padding:12px;margin:12px 0;background:#18181c;border:1px solid var(--line);color:#fff;border-radius:6px}
+.sizes{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);z-index:90;opacity:0;pointer-events:none;background:#1a1710;border:1px solid var(--gold);color:var(--pale);padding:12px 18px;border-radius:10px;transition:.3s;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.fall{position:fixed;top:-30px;z-index:40;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.fall{display:none}.slide{transition:none}}
+@media(max-width:700px){.world{grid-template-columns:1fr}nav{order:3;width:100%;justify-content:center}.search{width:110px}.slider{min-height:520px}.slide{justify-content:center;text-align:center}}
+</style>
+</head>
+<body>
+<div id="ann" aria-live="off"></div>
+<div id="celebrate"></div>
+<header>
+ <div class="hrow">
+  <a class="brand" href="#top">♛ ATLAS ZEKİ TUNÇ</a>
+  <div class="tools">
+   <input class="search" id="q" type="search" placeholder="Ara…" aria-label="Ürün ara">
+   <button class="pill" id="loginBtn" onclick="profOpen(true)">Giriş</button>
+   <button class="pill" onclick="cartOpen(true)">🛍 <span id="cc">0</span></button>
+  </div>
+  <nav id="nav">
+   <a href="#top">ANASAYFA</a>
+   <a href="#shop" data-c="all" onclick="setCat('all')">TÜM ÜRÜNLER</a>
+   <a href="#shop" data-c="tisort" onclick="setCat('tisort')">T-SHIRT</a>
+   <a href="#shop" data-c="hoodie" onclick="setCat('hoodie')">HOODIE</a>
+   <a href="#shop" data-c="sapka" onclick="setCat('sapka')">ŞAPKA</a>
+   <a href="#shop" data-c="prem" onclick="setCat('prem')" style="color:var(--gold)">♛ PREMIUM</a>
+  </nav>
+ </div>
+</header>
+
+<div class="slider" id="top">
+ <div id="slides"></div>
+ <div class="dots" id="dots"></div>
+</div>
+
+<section>
+ <div class="sh"><div class="eyebrow">KOLEKSİYONLAR</div><h2>KOLEKSİYONLAR</h2></div>
+ <div class="cols" id="cols"></div>
+</section>
+
+<section id="shop">
+ <div class="sh"><div class="eyebrow">ATLAS COLLECTION</div><h2>ÖNE ÇIKAN ÜRÜNLER</h2></div>
+ <div class="bar" id="chips"></div>
+ <div class="bar"><select id="sort" aria-label="Sırala"><option value="def">Önerilen sıra</option><option value="asc">Fiyat: düşükten yükseğe</option><option value="desc">Fiyat: yüksekten düşüğe</option></select></div>
+ <div class="grid" id="grid"></div>
+ <p class="note" style="text-align:center;margin-top:20px">Görseller örnek tasarımdır, fiyat ve indirimler deneme amaçlıdır. Gerçek satış öncesi güncellenecektir.</p>
+</section>
+
+<section style="background:#0a0a0c;border-block:1px solid var(--line)">
+ <div class="world">
+  <div>
+   <div class="eyebrow">ATLAS DÜNYASI</div>
+   <h2 style="font-size:clamp(26px,5vw,38px);margin:10px 0">Tarzının <span style="color:var(--gold)">orijinal koleksiyonu</span></h2>
+   <p style="color:#b9bcc4;line-height:1.7">Tişörtler, hoodie'ler ve şapkalar. Siyah, metal ve altın tonlarında Atlas Zeki Tunç tasarımları.</p>
+   <ul><li>T-Shirt</li><li>Hoodie</li><li>Şapka</li><li>Premium Gold seri</li></ul>
+   <a class="btn" href="#shop" onclick="setCat('all')">Koleksiyonu keşfet</a>
+  </div>
+  <div class="art" id="worldArt"></div>
+ </div>
+</section>
+
+<section>
+ <div class="trust">
+  <div><b>Premium Gold</b>Sınırlı sayıda özel seri</div>
+  <div><b>Her fiyat 500 TL ve altı</b>Herkesin alabileceği fiyatlar</div>
+  <div><b>Özel gün sürprizleri</b>Bayramlarda ve yılbaşında kutlama</div>
+  <div><b>Güvenli ödeme</b>Gerçek satış açılınca eklenecek</div>
+ </div>
+</section>
+
+<section id="club">
+ <div class="club">
+  <div class="eyebrow">ATLAS PREMIUM</div>
+  <h2 style="margin:10px 0;font-size:30px;color:var(--pale)">♛ Premium Koleksiyon</h2>
+  <p>Altın baskılı, sınırlı sayıda özel seri. Koleksiyonun en özenli parçaları burada.</p>
+  <a class="btn" href="#shop" onclick="setCat('prem')">PREMİUM ÜRÜNLERİ GÖR</a>
+ </div>
+</section>
+
+<section id="mod">
+ <div class="club">
+  <div class="eyebrow">TOPLULUK</div>
+  <h2 style="margin:10px 0;font-size:28px;color:var(--pale)">Moderatör Olmak İster misin?</h2>
+  <p>Atlas topluluğu için moderatör aranıyor. Başvur; moderatörleri Atlas kendisi seçer.</p>
+  <a class="btn" id="modBtn" href="#mod" target="_blank" rel="noopener noreferrer">MODERATÖR BAŞVURUSU</a>
+ </div>
+</section>
+
+<section id="yt">
+ <div class="club">
+  <div style="font-size:46px;color:var(--gold)">▶</div>
+  <h2 style="margin:8px 0">YouTube Kanalım</h2>
+  <p>Oyun, teknoloji, eğlence ve daha fazlası.</p>
+  <a class="btn" href="https://www.youtube.com/@AtlasZekiTunc" target="_blank" rel="noopener noreferrer">KANALI ZİYARET ET ↗</a>
+ </div>
+</section>
+
+<footer>
+ <div class="fgrid">
+  <div><h4>♛ ATLAS ZEKİ TUNÇ</h4><p>Atlas dünyasına hoş geldin. Siyah, metal ve altın.</p><p>www.atlaszekitunc.com</p></div>
+  <div><h4>HIZLI ERİŞİM</h4><ul><li><a href="#top">Anasayfa</a></li><li><a href="#shop" onclick="setCat('all')">Tüm ürünler</a></li><li><a href="#shop" onclick="setCat('tisort')">T-Shirt</a></li><li><a href="#shop" onclick="setCat('hoodie')">Hoodie</a></li></ul></div>
+  <div><h4>MÜŞTERİ HİZMETLERİ</h4><ul><li>Sıkça sorulan sorular (yakında)</li><li>İade ve teslimat (yakında)</li><li>Mesafeli satış sözleşmesi (yakında)</li></ul></div>
+  <div><h4>YASAL</h4><ul><li>Kişisel verilerin korunması (yakında)</li><li>Gizlilik ve güvenlik (yakında)</li><li>İletişim bilgileri (yakında)</li></ul></div>
+ </div>
+ <div class="copy">© <span id="yr"></span> Atlas Zeki Tunç • Önizleme sürümü: sipariş ve ödeme yoktur.<br><button class="prev" id="prevBtn">🎉 Kutlamaları önizle</button></div>
+</footer>
+
+<aside class="drawer" id="drawer">
+ <button class="x" onclick="cartOpen(false)" aria-label="Kapat">×</button>
+ <h2>Sepetiniz</h2>
+ <div id="items"></div>
+ <div class="tot" id="tot">Toplam: 0 TL</div>
+ <button class="btn" style="width:100%;margin:0" onclick="checkout()">🔒 Güvenli ödemeye geç</button>
+ <p class="note">Ödeme, ödeme sağlayıcısının kendi güvenli sayfasında yapılacak. Kart bilgilerin bu sitede girilmez ve saklanmaz. Ödeme sistemi henüz bağlı değil, bu önizlemede sipariş alınmıyor.</p>
+</aside>
+
+<div class="modal" id="qv"><div class="mbox" id="qvBox"></div></div>
+<div class="modal" id="modal"><div class="mbox" style="width:min(380px,100%)"><button class="x" onclick="profOpen(false)" aria-label="Kapat">×</button><h2>Profil</h2><p class="note">Takma adını yaz. Şifre, e-posta ya da gerçek ad istemiyoruz. Bilgi yalnızca bu cihazda saklanır. Gerçek üyelik sistemi ileride eklenecek.</p><input id="nick" maxlength="20" placeholder="Takma adın" autocomplete="off"><button class="btn" style="margin:0 6px 0 0" onclick="profSave()">Giriş yap</button><button class="btn ghost" style="margin:0" onclick="profOut()">Çıkış</button></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const P={black:['#3a3b41','#08080a','#d9b26a'],white:['#ffffff','#b4b6bc','#16161a'],gold:['#f3d48f','#7b5a1e','#15100a']};
+function art(kind,pal,i){
+ const [a,b,pr]=P[pal];
+ const defs=`<defs><linearGradient id="g${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><linearGradient id="s${i}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient></defs>`;
+ const logo=(y,s)=>`<text x="100" y="${y}" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="${s}" fill="${pr}">♛</text><text x="100" y="${y+14}" text-anchor="middle" font-family="Arial" font-weight="800" font-size="9" letter-spacing="2" fill="${pr}">ATLAS</text>`;
+ const folds=`<path d="M70 120 Q90 130 80 160M130 110 Q112 130 124 165M100 40 Q96 60 102 80" stroke="#000" stroke-opacity=".25" stroke-width="2" fill="none"/>`;
+ let body='';
+ if(kind==='tee'){const d='M60 20 L82 14 Q100 34 118 14 L140 20 L182 56 L158 84 L140 70 L140 184 Q100 192 60 184 L60 70 L42 84 L18 56 Z';
+  body=`<path d="${d}" fill="url(#g${i})"/><path d="${d}" fill="url(#s${i})"/>${folds}<path d="M82 14 Q100 34 118 14" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="5"/>${logo(95,30)}`;}
+ else if(kind==='hoodie'){const d='M62 40 L80 28 Q100 42 120 28 L138 40 L186 84 L168 172 L144 168 L142 190 Q100 196 58 190 L56 168 L32 172 L14 84 Z';
+  body=`<path d="${d}" fill="url(#g${i})"/><path d="${d}" fill="url(#s${i})"/><path d="M72 38 Q100 -4 128 38 Q100 64 72 38Z" fill="url(#g${i})" stroke="#000" stroke-opacity=".5" stroke-width="2"/><path d="M76 134 L124 134 L132 164 L68 164Z" fill="#000" fill-opacity=".22"/><path d="M92 50 L90 84M108 50 L110 84" stroke="${pr}" stroke-width="2" stroke-opacity=".8"/>${folds}${logo(108,26)}`;}
+ else {body=`<path d="M30 118 Q30 40 100 40 Q170 40 170 118Z" fill="url(#g${i})"/><path d="M30 118 Q30 40 100 40 Q170 40 170 118Z" fill="url(#s${i})"/><path d="M100 40 Q82 78 80 118M100 40 Q118 78 120 118" stroke="#000" stroke-opacity=".35" stroke-width="2" fill="none"/><path d="M26 118 Q100 106 174 118 Q192 126 180 138 Q100 152 20 138 Q8 126 26 118Z" fill="url(#g${i})" stroke="#000" stroke-opacity=".5"/><circle cx="100" cy="40" r="5" fill="${pr}"/><text x="100" y="92" text-anchor="middle" font-size="24" fill="${pr}" font-family="Georgia,serif">♛</text>`;}
+ return `<svg viewBox="0 0 200 200" role="img" aria-label="ürün görseli">${defs}${body}</svg>`;
+}
+const items=[
+ {id:1,n:'Atlas Siyah Tişört',k:'tee',c:'black',cat:'tisort',p:349,op:399,d:'Siyah pamuklu, altın Atlas amblemi.'},
+ {id:2,n:'Atlas Beyaz Tişört',k:'tee',c:'white',cat:'tisort',p:349,d:'Beyaz zemin, sade siyah baskı.'},
+ {id:3,n:'Atlas Siyah Hoodie',k:'hoodie',c:'black',cat:'hoodie',p:449,op:499,d:'Kapüşonlu, kalın sweatshirt.'},
+ {id:4,n:'Atlas Siyah Şapka',k:'cap',c:'black',cat:'sapka',p:249,d:'Altın nakışlı günlük şapka.'},
+ {id:6,n:'Atlas Gold Tişört',k:'tee',c:'gold',cat:'tisort',p:499,d:'Premium altın seri, sınırlı sayıda.',pr:1},
+ {id:7,n:'Atlas Gold Hoodie',k:'hoodie',c:'gold',cat:'hoodie',p:499,d:'Premium altın seri hoodie.',pr:1},
+ {id:8,n:'Atlas Gold Şapka',k:'cap',c:'gold',cat:'sapka',p:399,d:'Premium altın seri şapka.',pr:1}
+];
+const CATS=[['all','Tümü'],['tisort','T-Shirt'],['hoodie','Hoodie'],['sapka','Şapka'],['prem','♛ Premium']];
+const SLIDES=[
+ {t:'Atlas dünyasına hoş geldin',s:'Siyah ve metalik koleksiyon seni bekliyor.',b:'Alışverişe başla',c:'all',k:'tee',p:'black'},
+ {t:'Premium Gold seri',s:'Altın baskılı, sınırlı sayıda özel parçalar.',b:'Premium ürünleri gör',c:'prem',k:'hoodie',p:'gold'},
+ {t:'Şapka koleksiyonu',s:'Altın nakışlı Atlas şapkaları.',b:'Şapkaları keşfet',c:'sapka',k:'cap',p:'black'}
+];
+const MOD_FORM_URL=""; /* Google Forms bağlantını buraya yaz */
+const tl=n=>new Intl.NumberFormat('tr-TR').format(n)+' TL';
+let cat='all',qs='',sortBy='def',cart=[],tt,si=0,st;
+const $=id=>document.getElementById(id);
+
+function toast(m){const e=$('toast');e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2400);}
+/* duyuru çubuğu */
+const ANN=['♛ PREMIUM GOLD SERİ YAYINDA','TÜM ÜRÜNLER 500 TL VE ALTI','ATLAS KOLEKSİYONU • SİYAH & METAL'];let ai=0;
+function annTick(){$('ann').textContent=ANN[ai++%ANN.length];}
+/* slider */
+function renderSlides(){
+ $('slides').innerHTML=SLIDES.map((s,i)=>`<div class="slide ${i===0?'on':''}"><div class="txt"><div class="eyebrow">ATLAS COLLECTION</div><h1>${s.t}</h1><p>${s.s}</p><a class="btn" href="#shop" onclick="setCat('${s.c}')">${s.b}</a></div><div class="pic">${art(s.k,s.p,'s'+i)}</div></div>`).join('');
+ $('dots').innerHTML=SLIDES.map((s,i)=>`<button class="${i===0?'on':''}" onclick="goSlide(${i},true)" aria-label="Slayt ${i+1}"></button>`).join('');
+}
+function goSlide(i,manual){si=i;document.querySelectorAll('.slide').forEach((e,k)=>e.classList.toggle('on',k===i));document.querySelectorAll('#dots button').forEach((e,k)=>e.classList.toggle('on',k===i));if(manual)clearInterval(st);}
+/* koleksiyonlar */
+function renderCols(){
+ const list=[['tisort','T-SHIRT','tee','black'],['hoodie','HOODIE','hoodie','black'],['sapka','ŞAPKA','cap','black'],['prem','♛ PREMIUM','hoodie','gold']];
+ $('cols').innerHTML=list.map((c,i)=>`<a class="col" href="#shop" onclick="setCat('${c[0]}')"><div class="art">${art(c[2],c[3],'c'+i)}</div><b>${c[1]}</b></a>`).join('');
+ $('worldArt').innerHTML=art('tee','gold','w');
+}
+/* mağaza */
+function setCat(c){cat=c;renderChips();render();document.querySelectorAll('#nav a[data-c]').forEach(a=>a.classList.toggle('on',a.dataset.c===c));}
+function renderChips(){$('chips').innerHTML=CATS.map(c=>`<button class="chip ${cat===c[0]?'on':''}" onclick="setCat('${c[0]}')">${c[1]}</button>`).join('');}
+function render(){
+ let l=items.filter(x=>(cat==='all'||(cat==='prem'?x.pr:x.cat===cat))&&x.n.toLowerCase().includes(qs));
+ if(sortBy==='asc')l=[...l].sort((a,b)=>a.p-b.p);if(sortBy==='desc')l=[...l].sort((a,b)=>b.p-a.p);
+ $('grid').innerHTML=l.length?l.map(x=>`<article class="card ${x.pr?'prem':''}" onclick="openQV(${x.id})"><div class="badges">${x.pr?'<span class="badge">PREMIUM</span>':''}${x.op?'<span class="badge sale">İNDİRİMDE</span>':''}</div><div class="art">${art(x.k,x.c,x.id)}</div><div class="info"><div class="eyebrow">${{tisort:'T-SHIRT',hoodie:'HOODIE',sapka:'ŞAPKA'}[x.cat]}</div><h3>${x.n}</h3><div class="row"><span class="price">${x.op?'<s>'+tl(x.op)+'</s>':''}${tl(x.p)}</span><button class="add" onclick="event.stopPropagation();openQV(${x.id})">Ekle +</button></div></div></article>`).join(''):'<p class="empty">Aradığın ürün bulunamadı.</p>';
+}
+$('q').addEventListener('input',e=>{qs=e.target.value.trim().toLowerCase();if(qs)document.getElementById('shop').scrollIntoView({behavior:'smooth'});render();});
+$('sort').addEventListener('change',e=>{sortBy=e.target.value;render();});
+/* ürün penceresi */
+let selSize='';
+function openQV(id){
+ const x=items.find(i=>i.id===id);const sizes=x.k==='cap'?['Tek beden']:['S','M','L','XL'];selSize=sizes[x.k==='cap'?0:1];
+ $('qvBox').innerHTML=`<button class="x" onclick="closeQV()" aria-label="Kapat">×</button><div class="eyebrow">${x.pr?'♛ PREMIUM':'ATLAS COLLECTION'}</div><h2>${x.n}</h2><div class="art">${art(x.k,x.c,'q'+x.id)}</div><p class="note" style="font-size:14px;margin-top:12px">${x.d}</p><div class="price" style="margin:6px 0">${x.op?'<s>'+tl(x.op)+'</s>':''}${tl(x.p)}</div><div class="sizes" id="sizes">${sizes.map(s=>`<button class="chip ${s===selSize?'on':''}" onclick="pickSize('${s}',this)">${s}</button>`).join('')}</div><button class="btn" style="width:100%;margin:0" onclick="addCart(${x.id})">Sepete ekle +</button>`;
+ $('qv').classList.add('open');
+}
+function pickSize(s,el){selSize=s;document.querySelectorAll('#sizes .chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');}
+function closeQV(){$('qv').classList.remove('open');}
+$('qv').addEventListener('click',e=>{if(e.target===$('qv'))closeQV();});
+/* sepet */
+function addCart(id){const f=cart.find(c=>c.id===id&&c.s===selSize);f?f.q++:cart.push({id,s:selSize,q:1});upd();closeQV();toast('Sepete eklendi 👑');}
+function chg(i,d){cart[i].q+=d;if(cart[i].q<=0)cart.splice(i,1);upd();}
+function upd(){let t=0,n=0;
+ $('items').innerHTML=cart.length?cart.map((c,i)=>{const x=items.find(z=>z.id===c.id);t+=x.p*c.q;n+=c.q;return `<div class="ci"><span>${x.n}<br><small>${c.s} • ${tl(x.p)}</small></span><span class="qty"><button onclick="chg(${i},-1)">−</button> ${c.q} <button onclick="chg(${i},1)">+</button></span></div>`}).join(''):'<p class="note">Sepetin boş.</p>';
+ $('cc').textContent=n;$('tot').textContent='Toplam: '+tl(t);}
+function cartOpen(o){$('drawer').classList.toggle('open',o);}
+/* Ödeme sağlayıcının (iyzico, PayTR, Shopier vb.) güvenli ödeme sayfası bağlantısını buraya yaz. Kart bilgisi bu sitede ASLA istenmez. */
+const PAYMENT_URL="";
+function checkout(){
+ if(!cart.length){toast('Sepetin boş!');return;}
+ if(PAYMENT_URL.startsWith('https://')){window.open(PAYMENT_URL,'_blank','noopener,noreferrer');return;}
+ toast('Ödeme sistemi yakında açılacak. Şimdilik sipariş alınmıyor.');
+}
+/* profil (yalnızca bu cihazda) */
+let prof='';
+function profShow(){$('loginBtn').textContent=prof||'Giriş';}
+function profOpen(o){$('modal').classList.toggle('open',o);if(o)$('nick').value=prof;}
+function profSave(){const v=$('nick').value.trim().slice(0,20);if(!v){toast('Bir takma ad yaz.');return;}prof=v;try{localStorage.setItem('atlas_nick',v);}catch(e){}profShow();profOpen(false);toast('Hoş geldin, '+v+'!');}
+function profOut(){prof='';try{localStorage.removeItem('atlas_nick');}catch(e){}profShow();profOpen(false);toast('Çıkış yapıldı.');}
+try{prof=localStorage.getItem('atlas_nick')||'';}catch(e){prof='';}
+/* özel günler */
+const fixed=[
+ {m:1,d:1,t:'🎆 Mutlu yıllar! Yeni yılın harika geçsin!',e:['🎆','✨','🎉']},
+ {m:2,d:14,t:'💛 Sevgililer Günü kutlu olsun!',e:['💛','✨']},
+ {m:4,d:23,t:'🇹🇷 23 Nisan Ulusal Egemenlik ve Çocuk Bayramı kutlu olsun!',e:['🇹🇷','🎈']},
+ {m:5,d:19,t:'🇹🇷 19 Mayıs Atatürk’ü Anma, Gençlik ve Spor Bayramı kutlu olsun!',e:['🇹🇷','⭐']},
+ {m:8,d:30,t:'🇹🇷 30 Ağustos Zafer Bayramı kutlu olsun!',e:['🇹🇷','⭐']},
+ {m:10,d:29,t:'🇹🇷 29 Ekim Cumhuriyet Bayramı kutlu olsun!',e:['🇹🇷','🎆','⭐']},
+ {m:11,d:10,t:'🖤 Saygı ve özlemle anıyoruz. 10 Kasım',e:[]}
+];
+const bayram=[[2026,3,20,3,'🌙 Ramazan Bayramı’nız kutlu olsun!'],[2026,5,27,4,'🐑 Kurban Bayramı’nız kutlu olsun!'],[2027,3,9,3,'🌙 Ramazan Bayramı’nız kutlu olsun!'],[2027,5,16,4,'🐑 Kurban Bayramı’nız kutlu olsun!']];
+function today(d){
+ const y=d.getFullYear(),m=d.getMonth()+1,g=d.getDate();
+ for(const b of bayram){const s=new Date(b[0],b[1]-1,b[2]),df=(new Date(y,m-1,g)-s)/864e5;if(df>=0&&df<b[3])return{t:b[4],e:['🌙','✨','⭐']};}
+ const f=fixed.find(x=>x.m===m&&x.d===g);if(f)return f;
+ if(m===12||(m===1&&g<=3))return{t:'❄️ Yeni yıla özel Atlas koleksiyonu! Mutlu yıllar!',e:['❄️','✨']};
+ return null;
+}
+function show(ev){
+ const c=$('celebrate');
+ if(!ev){c.style.display='none';return;}
+ c.textContent=ev.t;c.style.display='block';
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ ev.e.forEach(em=>{for(let i=0;i<10;i++){const s=document.createElement('span');s.className='fall';s.textContent=em;s.style.left=Math.random()*100+'vw';s.style.fontSize=(14+Math.random()*16)+'px';s.style.animationDuration=(5+Math.random()*5)+'s';s.style.animationDelay=(Math.random()*3)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),11000);}});
+}
+let pi=0;
+$('prevBtn').onclick=()=>{const all=[...fixed,{t:bayram[0][4],e:['🌙','✨']},{t:bayram[1][4],e:['🐑','✨']},{t:'❄️ Yeni yıla özel Atlas koleksiyonu! Mutlu yıllar!',e:['❄️','✨']}];show(all[pi++%all.length]);scrollTo({top:0,behavior:'smooth'});};
+/* moderatör düğmesi */
+(function(){const b=$('modBtn');if(MOD_FORM_URL.startsWith('https://')){b.href=MOD_FORM_URL;}else{b.textContent='BAŞVURULAR YAKINDA';b.removeAttribute('target');b.onclick=e=>{e.preventDefault();toast('Başvuru formu yakında açılacak.');};}})();
+/* başlat */
+$('yr').textContent=new Date().getFullYear();
+renderSlides();renderCols();renderChips();render();upd();profShow();annTick();show(today(new Date()));
+setInterval(annTick,4000);
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)st=setInterval(()=>goSlide((si+1)%SLIDES.length),5500);
+</script>
+</body>
+</html>
